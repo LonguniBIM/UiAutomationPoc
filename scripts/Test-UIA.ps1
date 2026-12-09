@@ -19,9 +19,16 @@ if ($ProcessId -le 0) {
     Write-Host 'Example: .\scripts\Test-UIA.ps1 -ProcessId <CalculatorPID>'
     return
 }
-$process = Get-Process -Id $ProcessId -ErrorAction Stop
-if ($process.ProcessName -notin @('CalculatorApp','Calculator')) {
-    throw "Refusing test against non-Calculator process: $($process.ProcessName). Use the CLI directly with separate authorization for other applications."
+# Windows Calculator can use ApplicationFrameHost rather than CalculatorApp as its window PID.
+# Verify the UIA window identity before running the inspection.
+$listJson = & $Executable list --filter Calculator
+if ($LASTEXITCODE -ne 0) { throw 'UIA window listing failed.' }
+$listResult = ($listJson -join [Environment]::NewLine) | ConvertFrom-Json
+$authorized = @($listResult.windows | Where-Object {
+    $_.ProcessId -eq $ProcessId -and $_.Name -eq 'Calculator'
+})
+if ($authorized.Count -ne 1) {
+    throw "Refusing inspection: PID $ProcessId must identify exactly one UIA top-level window named Calculator."
 }
 $json = & $Executable inspect --pid $ProcessId --depth $Depth
 if ($LASTEXITCODE -ne 0) { throw "Inspect failed: $($json -join [Environment]::NewLine)" }
