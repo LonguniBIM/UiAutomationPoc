@@ -166,7 +166,7 @@ internal static class Program
         var roots = FindTopWindows(automation, pid);
         if (roots.Length == 0)
         {
-            return Fail("No UIA top-level window found for PID {pid}.");
+            return Fail($"No UIA top-level window found for PID {pid}.");
         }
 
         var matches = new List<AutomationElement>();
@@ -186,7 +186,7 @@ internal static class Program
             {
                 var snap = Snapshot(element);
                 if (!string.IsNullOrWhiteSpace(automationId) &&
-                    !string.Equals(snap.AutationId, automationId, StringComparison.Ordinal))
+                    !string.Equals(snap.AutomationId, automationId, StringComparison.Ordinal))
                 {
                     continue;
                 }
@@ -267,7 +267,7 @@ internal static class Program
         var roots = FindTopWindows(automation, pid);
         if (roots.Length == 0)
         {
-            return Fail("No UIA top-level window found for PID {pid}.");
+            return Fail($"No UIA top-level window found for PID {pid}.");
         }
 
         var matches = new List<AutomationElement>();
