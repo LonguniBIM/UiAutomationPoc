@@ -1,0 +1,23 @@
+# .NET build and IDE outputs
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Generated machine-local outputs and screenshots
+publish/
+evidence/
+backups/
+*.trx
+*.pdb
+
+# Credentials and local config
+.env
+.env.*
+*.pfx
+*.key
+*.pem
+**/appsettings.*.local.json
