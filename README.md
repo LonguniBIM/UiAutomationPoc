@@ -2,6 +2,10 @@
 
 Windows UI Automation (UIA3) command-line proof of concept for **authorized** UI inspection via ChatGPT + Remote Desktop Commander. Based on the original source from MU-Schneewittchen; C# `.NET 10` x64, `FlaUI.UIA3 5.0.0`.
 
+## Calculator-only smoke test
+
+For a first supervised smoke test, use the standalone [Calculator smoke tool](tools/CalculatorSmoke/README.md). It runs from staging and does not replace the existing executable. The legacy `list --filter` filters after collecting window metadata, and `--pid` can match multiple windows. Do not use those legacy commands as a Calculator-only isolation boundary.
+
 ## Standard layout on every computer
 
 Keep the **same executable path** across all Windows computers:
